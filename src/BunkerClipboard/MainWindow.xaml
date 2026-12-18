@@ -1,0 +1,171 @@
+<Window x:Class="BunkerClipboard.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Bunker Clipboard"
+        Width="780"
+        Height="580"
+        MinWidth="620"
+        MinHeight="440"
+        Background="#090909"
+        Foreground="#F5F5F5"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
+    <Window.Resources>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#141414"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#262626"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#9A9A9A"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#DC2626"/>
+
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="#1B1B1B"/>
+            <Setter Property="Foreground" Value="#F5F5F5"/>
+            <Setter Property="BorderBrush" Value="#333333"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#666666"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#262626"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style x:Key="ClipItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#F5F5F5"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="#242424" BorderThickness="1"
+                                CornerRadius="12" Padding="12">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#171010"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#5A5A5A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="BUNKER CLIPBOARD" FontSize="22" FontWeight="Bold" Foreground="#F5F5F5"/>
+                <TextBlock Text="История буфера обмена · локально на устройстве"
+                           FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <CheckBox x:Name="CaptureCheckBox" Content="Записывать" IsChecked="True"
+                          Foreground="#D0D0D0" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                <CheckBox x:Name="AutoStartCheckBox" Content="Автозапуск"
+                          Foreground="#D0D0D0" VerticalAlignment="Center"
+                          Checked="AutoStartCheckBox_Changed" Unchecked="AutoStartCheckBox_Changed"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBox x:Name="SearchBox" Grid.Row="1" Height="38" Padding="10,8"
+                 FontSize="13" Background="#121212" Foreground="#F5F5F5"
+                 BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                 CaretBrush="#F5F5F5" ToolTip="Поиск по истории"
+                 TextChanged="SearchBox_TextChanged" Margin="0,0,0,12"/>
+
+        <ListBox x:Name="HistoryList" Grid.Row="2" Background="Transparent"
+                 BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 ItemContainerStyle="{StaticResource ClipItemStyle}"
+                 MouseDoubleClick="HistoryList_MouseDoubleClick"
+                 SelectionChanged="HistoryList_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Preview}" Foreground="#F0F0F0"
+                                   FontSize="13" TextWrapping="Wrap" LineHeight="19"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                            <TextBlock Text="{Binding TimeLabel}" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
+                            <TextBlock Text="{Binding PinLabel}" Foreground="#F59E0B" FontSize="10" Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="CopyButton" Content="КОПИРОВАТЬ" Style="{StaticResource AccentButton}"
+                    Click="CopyButton_Click" Margin="0,0,8,0"/>
+            <Button x:Name="PinButton" Grid.Column="1" Content="ЗАКРЕПИТЬ"
+                    Style="{StaticResource ActionButton}" Click="PinButton_Click" Margin="0,0,8,0"/>
+            <Button x:Name="DeleteButton" Grid.Column="2" Content="УДАЛИТЬ"
+                    Style="{StaticResource ActionButton}" Click="DeleteButton_Click"/>
+            <Button Grid.Column="4" Content="ОЧИСТИТЬ ВСЁ"
+                    Style="{StaticResource ActionButton}" Click="ClearButton_Click"/>
+        </Grid>
+
+        <Grid Grid.Row="4" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Ctrl+Shift+V — открыть окно · двойной клик — скопировать · закрытие окна сворачивает в трей"
+                       Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap"/>
+            <TextBlock x:Name="StatusText" Grid.Column="1" Foreground="{StaticResource MutedBrush}"
+                       FontSize="10" Margin="12,0,0,0" VerticalAlignment="Center"/>
+        </Grid>
+    </Grid>
+</Window>

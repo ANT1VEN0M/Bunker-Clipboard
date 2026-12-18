@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>BunkerClipboard</AssemblyName>
+    <RootNamespace>BunkerClipboard</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>KOT ANTIDOT</Authors>
+    <Product>Bunker Clipboard</Product>
+  </PropertyGroup>
+</Project>
