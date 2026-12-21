@@ -35,7 +35,16 @@ public sealed class ClipboardStore
         }
         catch
         {
-            // Ignore a damaged history file; start with an empty list.
+            // Keep the damaged file aside instead of silently overwriting it on next save.
+            try
+            {
+                var backup = _path + ".corrupt-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+                File.Copy(_path, backup, overwrite: true);
+            }
+            catch
+            {
+                // Backup is best-effort.
+            }
         }
     }
 
@@ -43,7 +52,10 @@ public sealed class ClipboardStore
     {
         try
         {
-            File.WriteAllText(_path, JsonSerializer.Serialize(_entries, JsonOptions));
+            var json = JsonSerializer.Serialize(_entries, JsonOptions);
+            var tempPath = _path + ".tmp";
+            File.WriteAllText(tempPath, json);
+            File.Move(tempPath, _path, overwrite: true);
         }
         catch
         {
