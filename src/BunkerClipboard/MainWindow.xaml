@@ -38,6 +38,10 @@
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Bd" Property="BorderBrush" Value="#666666"/>
                             </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="2"/>
+                            </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Bd" Property="Background" Value="#262626"/>
                             </Trigger>
@@ -62,7 +66,6 @@
             <Setter Property="Margin" Value="0,0,0,8"/>
             <Setter Property="Padding" Value="0"/>
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
@@ -78,6 +81,10 @@
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Bd" Property="BorderBrush" Value="#5A5A5A"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="2"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -101,7 +108,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="BUNKER CLIPBOARD" FontSize="22" FontWeight="Bold" Foreground="#F5F5F5"/>
+                <TextBlock Text="Bunker Clipboard" FontSize="22" FontWeight="Bold" Foreground="#F5F5F5"/>
                 <TextBlock Text="История буфера обмена · локально на устройстве"
                            FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0"/>
             </StackPanel>
@@ -131,8 +138,8 @@
                         <TextBlock Text="{Binding Preview}" Foreground="#F0F0F0"
                                    FontSize="13" TextWrapping="Wrap" LineHeight="19"/>
                         <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
-                            <TextBlock Text="{Binding TimeLabel}" Foreground="{StaticResource MutedBrush}" FontSize="10"/>
-                            <TextBlock Text="{Binding PinLabel}" Foreground="#F59E0B" FontSize="10" Margin="10,0,0,0"/>
+                            <TextBlock Text="{Binding TimeLabel}" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                            <TextBlock Text="{Binding PinLabel}" Foreground="#F59E0B" FontSize="11" Margin="10,0,0,0"/>
                         </StackPanel>
                     </StackPanel>
                 </DataTemplate>
@@ -147,13 +154,13 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Button x:Name="CopyButton" Content="КОПИРОВАТЬ" Style="{StaticResource AccentButton}"
+            <Button x:Name="CopyButton" Content="Копировать" Style="{StaticResource AccentButton}"
                     Click="CopyButton_Click" Margin="0,0,8,0"/>
-            <Button x:Name="PinButton" Grid.Column="1" Content="ЗАКРЕПИТЬ"
+            <Button x:Name="PinButton" Grid.Column="1" Content="Закрепить"
                     Style="{StaticResource ActionButton}" Click="PinButton_Click" Margin="0,0,8,0"/>
-            <Button x:Name="DeleteButton" Grid.Column="2" Content="УДАЛИТЬ"
+            <Button x:Name="DeleteButton" Grid.Column="2" Content="Удалить"
                     Style="{StaticResource ActionButton}" Click="DeleteButton_Click"/>
-            <Button Grid.Column="4" Content="ОЧИСТИТЬ ВСЁ"
+            <Button Grid.Column="4" Content="Очистить всё"
                     Style="{StaticResource ActionButton}" Click="ClearButton_Click"/>
         </Grid>
 
@@ -163,9 +170,9 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Text="Ctrl+Shift+V — открыть окно · двойной клик — скопировать · закрытие окна сворачивает в трей"
-                       Foreground="{StaticResource MutedBrush}" FontSize="10" TextWrapping="Wrap"/>
+                       Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap"/>
             <TextBlock x:Name="StatusText" Grid.Column="1" Foreground="{StaticResource MutedBrush}"
-                       FontSize="10" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                       FontSize="11" Margin="12,0,0,0" VerticalAlignment="Center"/>
         </Grid>
     </Grid>
 </Window>
